@@ -1,0 +1,40 @@
+<templates xml:space="preserve">
+    <t t-name="app_one.ListView">
+        <div class="o_list_view header_custom"> 
+            <h1 class="p-3">Properties List</h1>
+            <div class="oe_button_box" name="button_box">
+
+                <button class="btn btn-primary m-1 p-1" t-on-click="toggleCreateForm">
+                    <t t-if="state.ShowCreateForm">Close</t>
+                    <t t-else="">New</t>
+                </button>
+
+                <t t-if="state.ShowCreateForm">
+                    <FormView OnRecordCreated="OnRecordCreated" onCancel="toggleCreateForm.bind(this)"/> 
+                </t>
+            </div>
+            <table class="o_list_table table table-sm table-hover table-striped">
+                <thead>
+                    <tr>
+                        <th class="o_list_column_header">Name</th>
+                        <th class="o_list_column_header">Postcode</th>
+                        <th class="o_list_column_header">Date Availability</th>
+                        <th class="o_list_column_header">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <t t-foreach="state.records" t-as="record" t-key="record.id">
+                        <tr>
+                            <td><t t-esc="record.name"/></td>
+                            <td><t t-esc="record.postcode"/></td>
+                            <td><t t-esc="record.date_availability"/></td>
+                            <button class="btn btn-outline-danger btn-sm" t-on-click="DeleteRecord.bind(this,record.id)" ><i class="fa fa-trash me-1"/> 
+                                Delete
+                            </button>
+                        </tr>
+                    </t>
+                </tbody>
+            </table>
+        </div>
+    </t>
+</templates>

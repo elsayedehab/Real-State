@@ -1,0 +1,28 @@
+<templates xml:space="preserve">
+    <t t-name="app_one.FormView">
+        <div class="p-3">
+            <div class="o_field_widget mb-3">
+                <label  >Name</label>
+                <input class="o_input form-control" t-model="state.name" placholder="Enter Property Name"/>
+
+            </div>
+            <div class="o_field_widget mb-3">
+                <label class="o_form_label">poscode</label>
+                <input t-model="state.postcode" placholder="Enter Property Postcode"/>
+            </div>
+            <div class="o_field_widget mb-3" >
+                <label class="o_form_label">date_availabilty</label>
+                <input class="o_input form-control" t-model="state.date_availability" type="date" placholder="Enter Property Date Availability "/>
+            </div>
+
+            <div class="footer">
+                <button class="btn btn-primary me-2" t-on-click="this.CreateRecord">Save</button>
+                <button class="btn btn-secondary me-2" t-on-click="this.Cancel">Cancel</button>
+                
+            </div>
+
+        </div>
+
+     </t>   
+        
+</templates>
