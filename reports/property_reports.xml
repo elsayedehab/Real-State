@@ -1,0 +1,112 @@
+<odoo>
+    <record id="property_record" model="ir.actions.report">
+        <field name="name">property report</field>
+        <field name="model">property</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="binding_model_id" ref="model_property" />
+        <field name="binding_type">report</field>
+        <field name="report_name">app_one.property_report_template</field>
+    </record>
+
+    <template id="property_report_template">
+        <t t-call="web.html_container">
+            <t t-foreach="docs" t-as="o">
+                <t t-call="web.external_layout">
+                    <div class="page" style="width: 100%; font-family: sans-serif;">
+
+                        <h2 class="text-center"
+                            style="font-family:'NotoKufiArabic' ; margin-bottom: 30px; color: #333;">Property
+                            Report</h2>
+
+                        <table
+                            style="width: 100%; border-collapse: collapse; table-layout: fixed; border: 1px solid #b3adad; margin-bottom: 20px;">
+                            <thead>
+                                <tr>
+                                    <th colspan="4"
+                                        style="background-color: #f0f0f0; border: 1px solid #b3adad; padding: 10px; font-size: 16px; text-align: center;">
+                                        General Information
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td
+                                        style="background-color: #f8f9fa; border: 1px solid #b3adad; padding: 10px; font-weight: bold; width: 20%; text-align: center;">
+                                        Name</td>
+                                    <td
+                                        style="border: 1px solid #b3adad; padding: 10px; width: 30%; text-align: center;">
+                                        <span t-field="o.name" />
+                                    </td>
+                                    <td
+                                        style="background-color: #f8f9fa; border: 1px solid #b3adad; padding: 10px; font-weight: bold; width: 20%; text-align: center;">
+                                        Postcode</td>
+                                    <td
+                                        style="border: 1px solid #b3adad; padding: 10px; width: 30%; text-align: center;">
+                                        <span t-field="o.postcode" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                            <thead>
+                                <tr>
+                                    <th colspan="4"
+                                        style="background-color: #f0f0f0; border: 1px solid #b3adad; padding: 10px; font-size: 16px; text-align: center;">
+                                        Additional Information
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td
+                                        style="background-color: #f8f9fa; border: 1px solid #b3adad; padding: 10px; font-weight: bold; text-align: center;">Owner
+                                        Name</td>
+                                    <td
+                                        style="border: 1px solid #b3adad; padding: 10px; text-align: center;">
+                                        <span t-field="o.owner_id.name" />
+                                    </td>
+                                    <td
+                                        style="background-color: #f8f9fa; border: 1px solid #b3adad; padding: 10px; font-weight: bold; text-align: center;">Owner
+                                        Phone</td>
+                                    <td
+                                        style="border: 1px solid #b3adad; padding: 10px; text-align: center;">
+                                        <span t-field="o.owner_id.phone" />
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+
+                        <h3 style="color: #333; margin-top: 20px;">Detailed Lines</h3>
+                        <table
+                            style="width: 100%; border-collapse: collapse; table-layout: fixed; border: 1px solid #b3adad;">
+                            <thead>
+                                <tr style="background-color: #f0f0f0;">
+                                    <th
+                                        style="border: 1px solid #b3adad; padding: 10px; text-align: center; width: 70%;">
+                                        Description</th>
+                                    <th
+                                        style="border: 1px solid #b3adad; padding: 10px; text-align: center; width: 30%;">Area
+                                        (m2)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <t t-foreach="o.line_ids" t-as="line">
+                                    <tr>
+                                        <td
+                                            style="border: 1px solid #b3adad; padding: 8px; text-align: left;">
+                                            <span t-field="line.description" />
+                                        </td>
+                                        <td
+                                            style="border: 1px solid #b3adad; padding: 8px; text-align: center;">
+                                            <span t-field="line.area" />
+                                        </td>
+                                    </tr>
+                                </t>
+                            </tbody>
+                        </table>
+
+                        <div class="oe_structure" />
+                    </div>
+                </t>
+            </t>
+        </t>
+    </template>
+</odoo>
